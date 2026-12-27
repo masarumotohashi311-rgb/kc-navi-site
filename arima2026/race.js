@@ -262,14 +262,14 @@ function unmute(){if(!sil){const n=4000,b=new Uint8Array(44+n),d=new DataView(b.
  const p=sil.play();if(p)p.then(()=>silOK='可',e=>silOK='不可 '+e.name)}
 // 触るたびに、止まっている音を起こす
 for(const ev of['touchend','click'])document.addEventListener(ev,()=>{if(ax&&snd&&ax.c.state!=='running')ax.c.resume();if(ax&&snd&&sil&&sil.paused)unmute()},{passive:true});
-const sound=()=>`音の状態：${ax?ax.c.state==='running'?'動いています':'止められています（'+ax.c.state+'）':snd?'まだ始まっていません':'消しています'}／消音対策：${silOK}／実況の声：${window.VOICE?'読み込み済み':'読み込めていません'}／しゃべった回数：${cm.played||0}`;
+const sound=()=>`音の状態：${ax?ax.c.state==='running'?'動いています':'止められています（'+ax.c.state+'）':snd?'まだ始まっていません':'消しています'}／消音対策：${silOK}`;
 function audio(){unmute();if(ax){ax.c.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const c=new C(),sr=22050,mk=(n,f)=>{const b=c.createBuffer(1,n,sr);f(b.getChannelData(0),n);return b};
  const T=.44,hn=Math.round(sr*T*5),hoof=mk(hn,(d,n)=>{for(let h=0;h<16;h++){const o=R01()*T,g=.35+.65*R01()*R01(),f0=62+R01()*36;for(let k=0;k<5;k++)[0,.09,.40,.52].forEach(q=>{const st=Math.round((o+(k+q)*T+(R01()-.5)*.008)*sr);let lp=0;for(let i=0;i<2400;i++){const t=i/sr;lp+=.16*((R01()*2-1)-lp);d[(st+i)%n]+=g*(Math.sin(2*PI*(f0*t+1.6*(1-Math.exp(-t*60))))*Math.exp(-t*42)*.8+lp*Math.exp(-t*70)*1.5)}})}let m=0;for(const x of d)m=Math.max(m,Math.abs(x));for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]/m*2.2)*.8});
  const cn=sr*5,crowd=mk(cn,(d,n)=>{let a=0,b=0;for(let i=0;i<n;i++){const w=R01()*2-1;a+=.22*(w-a);b+=.03*(a-b);d[i]=(a-b)*.9}for(let v=0;v<70;v++){const f=170+R01()*330,s0=R01()*n|0,l=(.5+R01()*1.3)*sr|0,g=.02+.05*R01(),vb=4+R01()*3,up=(R01()-.35)*.25;let p=0;for(let i=0;i<l;i++){const t=i/l;p+=2*PI*f*(1+up*t+.02*Math.sin(i/sr*2*PI*vb))/sr;d[(s0+i)%n]+=g*Math.sin(PI*t)*(Math.sin(p)+.7*Math.sin(2*p)+.55*Math.sin(3*p)+.25*Math.sin(4*p))}}const F=2000;for(let i=0;i<F;i++){const t=i/F;d[i]*=ss(t);d[n-1-i]*=ss(t)}});
  const play=(b,q)=>{const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=q;g.gain.value=0;s.connect(f);f.connect(g);g.connect(ms);s.start();return{s,g,f}};
  const ms=c.createDynamicsCompressor();ms.connect(c.destination);const vg=c.createGain();vg.gain.value=1.5;vg.connect(ms);ax={c,v:vg,o:ms,n:mk(sr>>1,d=>{for(let i=0;i<d.length;i++)d[i]=R01()*2-1}),h:play(hoof,1400),w:play(crowd,2600)};c.resume()}
 /* 実況：今の並びを見て、録音した部品（voice.js）をつないでしゃべる。同じ文を字幕にも出す */
-let cast=true,cm={};const FAV=H.reduce((a,b)=>b.odds<a.odds?b:a),BUF={};
+let cast=false,cm={};const FAV=H.reduce((a,b)=>b.odds<a.odds?b:a),BUF={};
 const VT=k=>{const[a,n]=k.split('|');return VOICE.t[a].replace('{n}',n?H[n-1].name:'')};
 function clip(k){return BUF[k]||(BUF[k]=new Promise((ok,ng)=>{const s=atob(VOICE.c[k][1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ax.c.decodeAudioData(u.buffer,ok,ng)}))}
 function hush(){cm.id=(cm.id||0)+1;(cm.src||[]).forEach(x=>{try{x.stop()}catch(e){}});cm.src=[]}
@@ -288,7 +288,6 @@ function caster(dt){if(!cast||mode==='idle'||!cm.used||!window.VOICE)return;cm.t
  if(cm.busy)return;if((cm.gap-=dt)>0)return;
  if(cm.goal){if(cm.goal===1){cm.goal=2;talk([K('r2',H[r.o[1].i]),K('r3',H[r.o[2].i])],{gap:.25})}else if(cm.goal===2){cm.goal=3;talk(['race',K('win',w)])}return}
  const t=lineOf();if(!t)return;cm.said.push(t.join());if(cm.said.length>5)cm.said.shift();talk(t,{rate:spd==='r'||r.B<120?1:r.B<1950?1.1:1.05,gap:spd==='r'&&r.B<1900?1.4:.06})}
-$('cast').onclick=e=>{if(mode==='idle'){audio();talk(['str',K('Slead',FAV)]);return}cast=!cast;e.target.setAttribute('aria-pressed',cast);if(!cast){hush();cm.busy=false;r.said=0}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 function whipSnd(h){if(!ax||!snd||document.hidden)return;const d=cam.position.distanceTo(h.g.position);if(d>22)return;const c=ax.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;s.buffer=ax.n;f.type='bandpass';f.frequency.value=1900+R01()*900;f.Q.value=.8;g.gain.setValueAtTime(.55*clamp(6/d,.12,1),t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f);f.connect(g);g.connect(ax.o);s.start(t,R01()*.3,.1)}
 function mixer(){if(!ax)return;const n=ax.c.currentTime,B=r.B,run=mode==='run',near=run?clamp(9/cam.position.distanceTo(H[(r.od||H)[0].i].g.position),.18,1):mode==='end'?.25*Math.exp(-(r.t-r.TT)/6):0;
@@ -307,7 +306,7 @@ function loop(n){const dt=Math.min(.05,(n-last)/1000||0);slow(n-last);last=n;tic
 // 重い機種では、葉と細かさを自動で減らす
 let ac=0,an=0;function slow(d){if(d>250||d<=0)return;ac+=d;if(++an<50)return;const m=ac/an;ac=an=0;if(m>30&&lowq<3){lowq++;ren.setPixelRatio(Math.min(devicePixelRatio||1,[0,1.4,1.1,.9][lowq]));if(lowq===2){sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}size()}}
 $('lab').onclick=e=>{labels=!labels;e.target.setAttribute('aria-pressed',labels)};
-setup();size();$('say').textContent='16頭がゲートに入りました。スタートを押してください。実況ボタンで声を試せます';hudChips();
+setup();size();$('say').textContent='16頭がゲートに入りました。スタートを押してください';hudChips();
 function hudChips(){const st=Math.min(30,(ord.clientWidth-20)/15);chips.forEach((c,k)=>c.style.transform=`translateX(${k*st}px)`)}
 window.__sim={get cm(){return cm},audio,get ax(){return ax},draw,W,RATE,tick,get r(){return r},H,start,set view(v){view=v;shot=''},draw};
 if(!/[?]still/.test(location.search))requestAnimationFrame(loop);else tick(0);

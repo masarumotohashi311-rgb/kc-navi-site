@@ -45,7 +45,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #2a5bd7;outline-offs
 .bar{height:14px;background:#14231a14}.bar i{display:block;height:100%;background:var(--turf)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts button{flex:1 1 140px}
 [hidden]{display:none!important}
-@media(max-width:899px){.go{order:-2}#who{order:-1}#snd,#cast{order:-2}#who{order:1;max-width:none;flex-basis:100%;display:none}.fol #who{display:block}#cam{flex:1 1 calc(100% - 90px)}#spd{flex:1 1 calc(100% - 100px)}#m1000{padding:0 10px}}
+@media(max-width:899px){.go{order:-2}#who{order:-1}#snd{order:-2}#who{order:1;max-width:none;flex-basis:100%;display:none}.fol #who{display:block}#cam{flex:1 1 calc(100% - 90px)}#spd{flex:1 1 calc(100% - 100px)}#m1000{padding:0 10px}}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 58%,#0005 118%)}
 footer,header,#panel{z-index:2}
 @media(min-width:900px){h1{font-size:26px}#left{font-size:42px}#panel{inset:90px 24px auto auto;border-radius:14px;width:440px;margin:0;max-height:calc(100% - 180px)}}
@@ -60,7 +60,6 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <button id="lab" aria-pressed="true">番号</button>
 <select id="who" aria-label="追いかける馬"></select>
 <button id="snd" aria-pressed="true">音</button>
-<button id="cast" aria-pressed="true">実況</button>
 <div class="seg" id="spd"><button data-v="d" aria-pressed="true">要約 約45秒</button><button data-v="r" aria-pressed="false">実際の速さ</button></div>
 <button id="m1000">1000回</button>
 </div></footer>
@@ -68,6 +67,5 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <script src="three.min.js" onerror="document.getElementById('say').textContent='3Dの部品を読み込めませんでした。通信を確かめて、開き直してください'"></script>
 <script src="horse.js"></script>
 <script src="tex.js"></script>
-<script src="voice.js" async></script>
-<script src="race.js"></script>
+<script src="race.js?v=2"></script>
 </body></html>
