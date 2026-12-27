@@ -1,7 +1,7 @@
 (async()=>{
 const $=i=>document.getElementById(i),T3=THREE,PI=Math.PI;
 // 番, 枠, 馬名, 単勝オッズ（JRA 2026-12-26 16:16）, 最近4走の最初のコーナー順位の平均（JRA 出馬表）, 毛色
-const H=[[1,1,'クロワデュノール',4.7,5,'青鹿'],[2,1,'ダノンデサイル',5.4,10.5,'栗'],[3,2,'エコロディノス',78.2,3,'黒鹿'],[4,2,'アドマイヤテラ',68,8.7,'芦'],[5,3,'ファミリータイム',31.5,5.8,'鹿'],[6,3,'ヴェルテンベルク',88.6,16.7,'鹿'],[7,4,'コスモキュランダ',51.6,2.8,'黒鹿'],[8,4,'メイショウタバル',7.8,1.7,'鹿'],[9,5,'スティンガーグラス',82.5,10.8,'鹿'],[10,5,'マスカレードボール',7,10,'黒鹿'],[11,6,'レガレイラ',5.8,9.5,'鹿'],[12,6,'ヘデントール',89.1,11.8,'黒鹿'],[13,7,'ロブチェン',9.2,6.8,'黒鹿'],[14,7,'ジュウリョクピエロ',13.4,11.8,'栗'],[15,8,'バステール',21.4,16.8,'鹿'],[16,8,'ゴリアット',13.5,7,'鹿']].map(a=>({no:a[0],w:a[1],name:a[2],odds:a[3],pos:a[4],coat:a[5]}));
+const H=[[1,1,'クロワデュノール',4.3,5,'青鹿'],[2,1,'ダノンデサイル',5.2,10.5,'栗'],[3,2,'エコロディノス',76.9,3,'黒鹿'],[4,2,'アドマイヤテラ',70.1,8.7,'芦'],[5,3,'ファミリータイム',32.3,5.8,'鹿'],[6,3,'ヴェルテンベルク',85.4,16.7,'鹿'],[7,4,'コスモキュランダ',49.3,2.8,'黒鹿'],[8,4,'メイショウタバル',8.5,1.7,'鹿'],[9,5,'スティンガーグラス',79.7,10.8,'鹿'],[10,5,'マスカレードボール',6.9,10,'黒鹿'],[11,6,'レガレイラ',6.2,9.5,'鹿'],[12,6,'ヘデントール',79.5,11.8,'黒鹿'],[13,7,'ロブチェン',9.4,6.8,'黒鹿'],[14,7,'ジュウリョクピエロ',16.9,11.8,'栗'],[15,8,'バステール',19.5,16.8,'鹿'],[16,8,'ゴリアット',12.6,7,'鹿']].map(a=>({no:a[0],w:a[1],name:a[2],odds:a[3],pos:a[4],coat:a[5]}));
 const WK=[0,['#f4f4f0','#111'],['#1c1c1c','#fff'],['#c8202b','#fff'],['#2358c9','#fff'],['#f0cc1c','#111'],['#1c8a40','#fff'],['#ec7c18','#111'],['#ef93b5','#111']];
 const chip=h=>`<span class="n" style="background:${WK[h.w][0]};color:${WK[h.w][1]}">${h.no}</span>`;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,R01=Math.random;
@@ -175,8 +175,8 @@ function clods(dt,sp){for(let i=0;i<CN;i++)if(cL[i]>0){cL[i]-=dt;cV[i*3+1]-=9.8*
 let lowq=0,labels=true;
 
 /* ---------- レースの中身 ---------- */
-// 好走率ナビの直前好走率（%）馬番1〜16。2026-12-26 23:30 のオッズで計算したもの
-const RATE=[39,42,4,5,12,4,8,28,3,34,36,4,27,18,14,20];
+// 好走率ナビの直前好走率（%）馬番1〜16。2026-12-27 10:40 のオッズで計算したもの
+const RATE=[40.2,42.5,4.3,4.5,11.7,4.3,8.5,27.1,3.4,34.1,36.1,4.2,26.7,17.3,14.7,20.3];
 // くじの「3着以内」の割合が好走率と同じになる強さを逆算する
 const W=(()=>{const n=16,k=3/RATE.reduce((a,b)=>a+b),g=RATE.map(x=>x*k),w=g.slice();for(let t=0;t<60;t++){const T=w.reduce((a,b)=>a+b),q=Array(n).fill(0);for(let a=0;a<n;a++){const A=w[a]/T;q[a]+=A;for(let b=0;b<n;b++)if(b!==a){const B=A*w[b]/(T-w[a]);q[b]+=B;for(let c=0;c<n;c++)if(c!==a&&c!==b)q[c]+=B*w[c]/(T-w[a]-w[b])}}for(let i=0;i<n;i++)w[i]*=Math.pow(g[i]/q[i],1.15)}return w})(),sumW=W.reduce((a,b)=>a+b),str=W.map(w=>Math.log(w/sumW)),gum=()=>-Math.log(-Math.log(R01()||1e-9));
 const draw=()=>str.map((s,i)=>({i,v:s+gum()})).sort((a,b)=>b.v-a.v);
@@ -234,7 +234,7 @@ function hud(){const od=r.od||H,w=ord.clientWidth,st=Math.min(30,(w-20)/15);od.f
  let k=L.length-1;while(k&&B<L[k][0])k--;if(k!==r.sayN||!r.said){r.sayN=k;r.said=1;if(cast&&window.VOICE)return;const x=L[k][1];$('say').textContent=typeof x==='string'?x:x()}}
 const mg=(g)=>g<.03?'ハナ':g<.06?'アタマ':g<.1?'クビ':g<.14?'半馬身':g<.21?'1馬身':(Math.round(g/.17*2)/2).toString().replace(/\.5$/,'馬身半').replace(/^(\d+)$/,'$1馬身');
 const tm2=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
-const NOTE='<p>着順は毎回くじ引きです。好走率の高い馬ほど上位に来やすくしています（強さは12月26日23時30分のオッズで計算した好走率、位置取りは最近の通過順から）。勝負服は枠の色にそろえました。本当の結果を当てるものではありません。実況の声は Open JTalk（HTS Voice Mei）で作りました。</p>';
+const NOTE='<p>着順は毎回くじ引きです。好走率の高い馬ほど上位に来やすくしています（強さは12月27日10時40分のオッズで計算した好走率、位置取りは最近の通過順から）。勝負服は枠の色にそろえました。本当の結果を当てるものではありません。</p>';
 function diag(){$('panel').insertAdjacentHTML('beforeend',`<p class="dg">${sound()}</p>`)}
 function result(){tally.n++;const w=H[r.o[0].i];tally.win[w.no]=(tally.win[w.no]||0)+1;let pv=0;if(!sim)runSim();const[x1,x2,x3]=r.o.map(x=>x.i+1),K=(...v)=>v.sort((p,q)=>p-q).join('-'),ln=(t,m,k)=>`<li><b>${t}</b><span class="ch">${cmb(k)}</span><span></span><span class="t">1000回中${m[k]||0}回</span></li>`;
  $('panel').innerHTML=`<h2>${w.name}が1着</h2><ol>${r.o.slice(0,8).map((x,k)=>{const h=H[x.i],d=h.gap-pv;pv=h.gap;return`<li><b>${k+1}着</b>${chip(h)}<b>${h.name}</b><span class="t">${k?mg(d):tm2(r.TT)}</span></li>`}).join('')}</ol><h3>この着順の馬券と、1000回で出た回数</h3><ol class="cb">${ln('単勝',Object.fromEntries(sim.a.map((n,i)=>[i+1,n])),String(x1))}${ln('馬連',sim.q.u,K(x1,x2))}${[[x1,x2],[x1,x3],[x2,x3]].map(v=>ln('ワイド',sim.q.w,K(...v))).join('')}${ln('3連複',sim.q.t,K(x1,x2,x3))}</ol><p>ここまで${tally.n}回。1着は ${H.filter(h=>tally.win[h.no]).sort((a,b)=>tally.win[b.no]-tally.win[a.no]).slice(0,5).map(h=>`${h.name} ${tally.win[h.no]}回`).join('、')}</p><div class="acts"><button class="go" data-a="again">もう一度走る</button><button data-a="many">1000回まとめて</button></div>${NOTE}`;diag();$('panel').hidden=false;$('panel').scrollTop=0}
