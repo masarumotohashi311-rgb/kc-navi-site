@@ -7,8 +7,10 @@
 :root{color-scheme:light;--ink:#14231a;--paper:#fffdf6;--turf:#1f6b35;--red:#c8202f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html,body,header,footer,#panel,#panel *,button,select{touch-action:manipulation}
+button,#panel{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#a9cbe0;color:var(--ink);font:500 16px/1.5 "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 header{position:fixed;inset:0 0 auto;padding:12px 16px 26px;pointer-events:none;background:linear-gradient(#0b1a20b0,#0b1a2066 60%,#0b1a2000);color:#fff;text-shadow:0 1px 3px #0009}
 h1{font-size:19px;line-height:1.2;margin:0;font-weight:800}
 #top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;max-width:1240px;margin:auto}
@@ -52,6 +54,10 @@ button:focus-visible,select:focus-visible{outline:3px solid #2a5bd7;outline-offs
 .bres{border:2px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0}#panel .bres h3{margin:0;font-size:20px}
 .stick{position:sticky;bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));background:var(--paper);padding:10px 0 max(12px,env(safe-area-inset-bottom));margin-bottom:-12px}
 #order .my{outline:3px solid #ffd21f;z-index:1}button:disabled{opacity:.45}
+#betb{background:#ffd21f;border:2px solid #14231a;font-size:20px;font-weight:800;min-height:54px;flex:1.3 1 120px;max-width:280px}
+#go{min-height:54px}@media(max-width:899px){#betb{order:-3}#go{flex:1 1 90px}#snd{min-height:54px}}
+@keyframes hop{0%,70%,100%{transform:none;box-shadow:0 0 0 0 #ffd21f}80%{transform:scale(1.04);box-shadow:0 0 0 7px #ffd21f66}}
+@media(prefers-reduced-motion:no-preference){#betb:not(.used):not(:disabled){animation:hop 2.4s infinite}}
 [hidden]{display:none!important}
 @media(max-width:899px){.go{order:-2}#who{order:-1}#snd,#betb{order:-2}#who{order:1;max-width:none;flex-basis:100%;display:none}.fol #who{display:block}#cam{flex:1 1 calc(100% - 90px)}#spd{flex:1 1 calc(100% - 100px)}#m1000{padding:0 10px}}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 58%,#0005 118%)}
@@ -63,11 +69,11 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <header><div id="top"><h1>有馬記念 3D疑似レース</h1><div id="left">2500m<small>中山 芝・右・内回り</small></div></div>
 <div id="order" aria-hidden="true"></div><div id="say" aria-live="polite">3Dを準備しています</div></header>
 <footer id="ctl"><div>
+<button id="betb">賭ける</button>
 <button class="go" id="go">スタート</button>
 <div class="seg" id="cam"><button data-v="tv" aria-pressed="true">中継</button><button data-v="chase" aria-pressed="false">後ろ</button><button data-v="jock" aria-pressed="false">騎手</button><button data-v="sky" aria-pressed="false">上空</button></div>
 <button id="lab" aria-pressed="true">番号</button>
 <select id="who" aria-label="追いかける馬"></select>
-<button id="betb">賭ける</button>
 <button id="snd" aria-pressed="true">音</button>
 <div class="seg" id="spd"><button data-v="d" aria-pressed="true">要約 約45秒</button><button data-v="r" aria-pressed="false">実際の速さ</button></div>
 <button id="m1000">1000回</button>
@@ -76,5 +82,5 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <script src="three.min.js" onerror="document.getElementById('say').textContent='3Dの部品を読み込めませんでした。通信を確かめて、開き直してください'"></script>
 <script src="horse.js"></script>
 <script src="tex.js"></script>
-<script src="race.js?v=1051"></script>
+<script src="race.js?v=31051"></script>
 </body></html>
