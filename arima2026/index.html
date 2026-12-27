@@ -61,6 +61,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #2a5bd7;outline-offs
 @media(prefers-reduced-motion:no-preference){#betb:not(.used):not(:disabled){animation:hop 2.4s infinite}}
 [hidden]{display:none!important}
 @media(max-width:899px){.go{order:-2}#who{order:-1}#snd,#betb{order:-2}#who{order:1;max-width:none;flex-basis:100%;display:none}.fol #who{display:block}#cam{flex:1 1 calc(100% - 90px)}#spd{flex:1 1 calc(100% - 100px)}#m1000{padding:0 10px}}
+.cb .xo{display:block;font-size:13px;white-space:nowrap}#rec{margin:8px auto 0;max-width:560px;display:flex;align-items:center;gap:3px;font-size:13px;text-shadow:none}#rec b{margin-right:5px;white-space:nowrap;text-shadow:0 1px 3px #0009}.run #rec,.run #big,body:not(.run) #cnt{display:none}#big{margin:8px auto 0;max-width:560px;font-size:17px;font-weight:800}#big b{font-size:34px;line-height:1.1;color:#ffd21f;font-variant-numeric:tabular-nums}@media(max-width:380px){#panel .tl h2{font-size:19px!important}}
+.bartop{position:sticky;top:-18px;z-index:3;background:var(--paper);margin:-18px -16px 8px;padding:12px 16px 10px;border-bottom:1px solid #14231a33}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:10px}#panel .tl h2{margin:0;font-size:22px}.x{flex:none;border-width:2px;border-color:var(--ink);font-weight:800}
+.bartop nav{display:flex;gap:6px;margin-top:8px}#panel .bartop nav button{flex:1 1 0;padding:0 2px;font-size:14px;white-space:nowrap}.bartop [data-a=again]{background:var(--red);color:#fff;border-color:var(--red)}.bartop [aria-current]{background:var(--ink);color:#fff}
+.w10{display:flex;gap:4px;margin:8px 0 2px}.w10 .n{flex:0 1 36px;height:36px;font-size:17px;border-radius:6px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 58%,#0005 118%)}
 footer,header,#panel{z-index:2}
 @media(min-width:900px){h1{font-size:26px}#left{font-size:42px}#panel{inset:90px 24px auto auto;border-radius:14px;width:440px;margin:0;max-height:calc(100% - 180px)}}
@@ -68,7 +73,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 </style></head><body>
 <canvas id="c" aria-label="有馬記念の3D疑似レース"></canvas>
 <header><div id="top"><div><h1>有馬記念 3D疑似レース</h1><p id="cnt" hidden></p></div><div id="left">2500m<small>中山 芝・右・内回り</small></div></div>
-<div id="order" aria-hidden="true"></div><div id="say" aria-live="polite">3Dを準備しています</div></header>
+<div id="order" aria-hidden="true"></div><div id="say" aria-live="polite">3Dを準備しています</div><div id="big" hidden></div><div id="rec" hidden></div></header>
 <footer id="ctl"><div>
 <button id="betb">賭ける</button>
 <button class="go" id="go">スタート</button>
@@ -76,7 +81,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <button id="lab" aria-pressed="true">番号</button>
 <select id="who" aria-label="追いかける馬"></select>
 <button id="snd" aria-pressed="true">音</button>
-<div class="seg" id="spd"><button data-v="d" aria-pressed="true">要約 約45秒</button><button data-v="r" aria-pressed="false">実際の速さ</button></div>
+<div class="seg" id="spd"><button data-v="s" aria-pressed="false">約20秒</button><button data-v="d" aria-pressed="true">約45秒</button><button data-v="r" aria-pressed="false">約2分半</button></div>
 <button id="m1000">10000回</button>
 <button id="minna" hidden>みんなの結果</button>
 </div></footer>
@@ -84,5 +89,5 @@ header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:15px}#p
 <script src="three.min.js" onerror="document.getElementById('say').textContent='3Dの部品を読み込めませんでした。通信を確かめて、開き直してください'"></script>
 <script src="horse.js"></script>
 <script src="tex.js"></script>
-<script src="race.js?v=w1154"></script>
+<script src="race.js?v=a1158"></script>
 </body></html>
