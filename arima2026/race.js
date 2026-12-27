@@ -1,7 +1,7 @@
 (async()=>{
 const $=i=>document.getElementById(i),T3=THREE,PI=Math.PI;
 // 番, 枠, 馬名, 単勝オッズ（JRA 2026-12-26 16:16）, 最近4走の最初のコーナー順位の平均（JRA 出馬表）, 毛色
-const H=[[1,1,'クロワデュノール',4.3,5,'青鹿'],[2,1,'ダノンデサイル',5.2,10.5,'栗'],[3,2,'エコロディノス',77.5,3,'黒鹿'],[4,2,'アドマイヤテラ',70.4,8.7,'芦'],[5,3,'ファミリータイム',32.6,5.8,'鹿'],[6,3,'ヴェルテンベルク',85.5,16.7,'鹿'],[7,4,'コスモキュランダ',49.7,2.8,'黒鹿'],[8,4,'メイショウタバル',8.5,1.7,'鹿'],[9,5,'スティンガーグラス',80.2,10.8,'鹿'],[10,5,'マスカレードボール',6.9,10,'黒鹿'],[11,6,'レガレイラ',6.2,9.5,'鹿'],[12,6,'ヘデントール',79.8,11.8,'黒鹿'],[13,7,'ロブチェン',9.5,6.8,'黒鹿'],[14,7,'ジュウリョクピエロ',17.0,11.8,'栗'],[15,8,'バステール',19.5,16.8,'鹿'],[16,8,'ゴリアット',12.7,7,'鹿']].map(a=>({no:a[0],w:a[1],name:a[2],odds:a[3],pos:a[4],coat:a[5]}));
+const H=[[1,1,'クロワデュノール',4.3,5,'青鹿'],[2,1,'ダノンデサイル',5.1,10.5,'栗'],[3,2,'エコロディノス',77.6,3,'黒鹿'],[4,2,'アドマイヤテラ',70.7,8.7,'芦'],[5,3,'ファミリータイム',32.7,5.8,'鹿'],[6,3,'ヴェルテンベルク',86.0,16.7,'鹿'],[7,4,'コスモキュランダ',50.0,2.8,'黒鹿'],[8,4,'メイショウタバル',8.5,1.7,'鹿'],[9,5,'スティンガーグラス',80.6,10.8,'鹿'],[10,5,'マスカレードボール',6.9,10,'黒鹿'],[11,6,'レガレイラ',6.2,9.5,'鹿'],[12,6,'ヘデントール',80.5,11.8,'黒鹿'],[13,7,'ロブチェン',9.5,6.8,'黒鹿'],[14,7,'ジュウリョクピエロ',17.3,11.8,'栗'],[15,8,'バステール',19.5,16.8,'鹿'],[16,8,'ゴリアット',12.6,7,'鹿']].map(a=>({no:a[0],w:a[1],name:a[2],odds:a[3],pos:a[4],coat:a[5]}));
 const WK=[0,['#f4f4f0','#111'],['#1c1c1c','#fff'],['#c8202b','#fff'],['#2358c9','#fff'],['#f0cc1c','#111'],['#1c8a40','#fff'],['#ec7c18','#111'],['#ef93b5','#111']];
 const chip=h=>`<span class="n" style="background:${WK[h.w][0]};color:${WK[h.w][1]}">${h.no}</span>`;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,R01=Math.random;
@@ -175,11 +175,13 @@ function clods(dt,sp){for(let i=0;i<CN;i++)if(cL[i]>0){cL[i]-=dt;cV[i*3+1]-=9.8*
 let lowq=0,labels=true;
 
 /* ---------- レースの中身 ---------- */
-// 好走率ナビの直前好走率（%）馬番1〜16。2026-12-27 10:51 のオッズで計算したもの
-const RATE=[40.3,42.6,4.3,4.5,11.7,4.3,8.5,27.2,3.4,34.2,36.1,4.2,26.5,17.2,14.7,20.2];
-// くじの「3着以内」の割合が好走率と同じになる強さを逆算する
-const W=(()=>{const n=16,k=3/RATE.reduce((a,b)=>a+b),g=RATE.map(x=>x*k),w=g.slice();for(let t=0;t<60;t++){const T=w.reduce((a,b)=>a+b),q=Array(n).fill(0);for(let a=0;a<n;a++){const A=w[a]/T;q[a]+=A;for(let b=0;b<n;b++)if(b!==a){const B=A*w[b]/(T-w[a]);q[b]+=B;for(let c=0;c<n;c++)if(c!==a&&c!==b)q[c]+=B*w[c]/(T-w[a]-w[b])}}for(let i=0;i<n;i++)w[i]*=Math.pow(g[i]/q[i],1.15)}return w})(),sumW=W.reduce((a,b)=>a+b),str=W.map(w=>Math.log(w/sumW)),gum=()=>-Math.log(-Math.log(R01()||1e-9));
-const draw=()=>str.map((s,i)=>({i,v:s+gum()})).sort((a,b)=>b.v-a.v);
+// 好走率ナビの直前好走率（%）馬番1〜16。2026-12-27 11:11 のオッズで計算したもの
+const RATE=[40.3,43.1,4.3,4.5,11.7,4.3,8.4,27.1,3.3,34.2,36.2,4.2,26.5,17.0,14.7,20.3];
+// 1着は、単勝オッズから出した勝率で引く（2022〜24年で決めた式を、2025年以降のレースで確かめたもの）
+const WP=(()=>{const q=H.map(h=>Math.pow(h.odds,-1.04)),s=q.reduce((a,b)=>a+b);return q.map(x=>x/s)})();
+// 2着と3着は、「3着以内」の割合が好走率と同じになる強さを逆算して引く
+const W=(()=>{const n=16,k=3/RATE.reduce((a,b)=>a+b),g=RATE.map((x,i)=>Math.max(x*k-WP[i],.002));let w=g.slice(),T=w.reduce((a,b)=>a+b);w=w.map(x=>x/T);for(let t=0;t<120;t++){const q=Array(n).fill(0);for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(b!==a){const B=WP[a]*w[b]/(1-w[a]);q[b]+=B;for(let c=0;c<n;c++)if(c!==a&&c!==b)q[c]+=B*w[c]/(1-w[a]-w[b])}w=w.map((x,i)=>x*Math.pow(g[i]/q[i],.8));T=w.reduce((a,b)=>a+b);w=w.map(x=>x/T)}return w})(),str=W.map(w=>Math.log(w)),gum=()=>-Math.log(-Math.log(R01()||1e-9));
+const draw=()=>{let u=R01(),k=0;while(k<15&&(u-=WP[k])>0)k++;const o=str.map((s,i)=>({i,v:s+gum()})).filter(x=>x.i!==k).sort((a,b)=>b.v-a.v);return[{i:k,v:o[0].v-Math.log(1-R01()*.999)},...o]};
 let r=null,mode='idle',view='tv',spd='d',pick=1,shot='',tally={n:0,win:{}};
 function setup(){const o=draw(),TT=151.2+R01()*2.4,tau=2.2,v=D/(TT-tau);r={t:0,B:0,TT,tau,v,o,sayN:0};
  let last=0;o.forEach((x,k)=>{const h=H[x.i];let g=k?(o[0].v-x.v)*.3:0;g=k?Math.min(Math.max(g,last+.012+R01()*.03),3.6+k*.03):0;last=g;h.gap=g;h.fin=g*v;h.rk=k+1});
@@ -234,9 +236,9 @@ function hud(){const od=r.od||H,w=ord.clientWidth,st=Math.min(30,(w-20)/15);od.f
  let k=L.length-1;while(k&&B<L[k][0])k--;if(k!==r.sayN||!r.said){r.sayN=k;r.said=1;if(cast&&window.VOICE)return;const x=L[k][1];$('say').textContent=typeof x==='string'?x:x()}}
 const mg=(g)=>g<.03?'ハナ':g<.06?'アタマ':g<.1?'クビ':g<.14?'半馬身':g<.21?'1馬身':(Math.round(g/.17*2)/2).toString().replace(/\.5$/,'馬身半').replace(/^(\d+)$/,'$1馬身');
 const tm2=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
-const NOTE='<p>着順は毎回くじ引きです。好走率の高い馬ほど上位に来やすくしています（強さは12月27日10時51分のオッズで計算した好走率、位置取りは最近の通過順から）。勝負服は枠の色にそろえました。本当の結果を当てるものではありません。</p>';
+const NOTE='<p>着順は毎回くじ引きです。1着の割合は単勝オッズから、3着以内の割合は好走率から出しています（12月27日11時11分のオッズ。位置取りは最近の通過順から）。勝負服は枠の色にそろえました。本当の結果を当てるものではありません。</p>';
 /* 持ち点で賭ける。FK＝複勝オッズの幅（馬番1〜16） */
-const FK=[[1.8,2.3],[1.6,1.9],[10.9,15.6],[10.1,14.4],[7.6,10.7],[17.6,25.0],[7.3,10.2],[3.2,4.3],[11.6,16.5],[2.2,2.9],[2.1,2.8],[10.2,14.5],[2.9,4.0],[4.3,5.9],[3.5,4.8],[2.9,4.0]];const OT='12月27日10時51分';
+const FK=[[1.8,2.3],[1.6,1.9],[11.1,15.8],[10.2,14.4],[7.6,10.8],[17.9,25.4],[7.3,10.3],[3.2,4.3],[11.8,16.8],[2.2,2.9],[2.1,2.8],[10.3,14.6],[2.9,3.9],[4.3,6.0],[3.5,4.8],[2.9,4.0]];const OT='12月27日11時11分';
 let pts=10000,bets={},live=null;try{const v=JSON.parse(localStorage.getItem('arima_pts2'));if(Number.isFinite(v)&&v>=0)pts=v}catch(e){}
 const keep=()=>{try{localStorage.setItem('arima_pts2',JSON.stringify(pts))}catch(e){}},sumB=b=>Object.values(b).reduce((x,y)=>x+y,0),fm=n=>n.toLocaleString('ja-JP')+'点';
 const mark=()=>chips.forEach((c,i)=>c.classList.toggle('my',!!live&&!!(live['t'+(i+1)]||live['f'+(i+1)])));
@@ -322,6 +324,6 @@ function hudChips(){const st=Math.min(30,(ord.clientWidth-20)/15);chips.forEach(
 // 続けて押したときに画面が拡大しないようにする（iPhoneのダブルタップ拡大）。2回目からは拡大を止めて、押した動きだけを自分で起こす
 {let lt=0,mv=false,sx=0,sy=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=e.touches.length>1},{passive:true});document.addEventListener('touchmove',e=>{const t=e.touches[0];if(e.touches.length>1||Math.hypot(t.clientX-sx,t.clientY-sy)>10)mv=true},{passive:true});
 document.addEventListener('touchend',e=>{const n=e.timeStamp,q=n-lt<500;if(mv||e.touches.length){lt=0;return}lt=n;if(!q||!e.cancelable||e.target.closest('select'))return;e.preventDefault();const b=e.target.closest('button');if(b&&!b.disabled)b.click()},{passive:false});document.addEventListener('dblclick',e=>e.preventDefault())}
-window.__sim={get cm(){return cm},audio,get ax(){return ax},draw,W,RATE,tick,get r(){return r},H,start,set view(v){view=v;shot=''},draw};
+window.__sim={WP,get cm(){return cm},audio,get ax(){return ax},draw,W,RATE,tick,get r(){return r},H,start,set view(v){view=v;shot=''},draw};
 if(!/[?]still/.test(location.search))requestAnimationFrame(loop);else tick(0);
 })().catch(e=>{document.getElementById('say').textContent='3Dを表示できませんでした。別のブラウザか、別の端末で開いてください';console.error(e)});
