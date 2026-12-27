@@ -269,7 +269,7 @@ async function shareDraw(S){const W0=1200,H0=675,c=document.createElement('canva
  const hd=S.B.length?(S.got?`当たり！ ${fm(S.got)}`:'はずれ…'):'今回の結果';
  await Promise.race([Promise.all([800,700].map(w=>document.fonts.load(F(w,40),hd+S.o.map(h=>h.name).join('')+S.B.map(S.bl).join('')+'有馬記念疑似レースの結果好走率ナビX@KosoNavi持ち点着ほか件本当のレース結果ではありませんD0123456789,'))),new Promise(q=>setTimeout(q,1500))]).catch(()=>{});
  T('有馬記念 3D疑似レースの結果',48,72,F(700,32));T(hd,46,160,F(800,74),'#ffd21f','left',700);
- S.o.forEach((h,i)=>{const y=250+i*74,z=i?40:50;T(`${i+1}着`,48,y,F(800,34));g.fillStyle=WK[h.w][0];g.beginPath();g.rect(130,y-40,50,52);g.fill();T(String(h.no),155,y-3,F(800,32),WK[h.w][1],'center');T(h.name,200,y,F(800,z),'#fff','left',520)});
+ S.o.forEach((h,i)=>{const y=250+i*74,z=i?40:50;T(`${i+1}着`,48,y,F(800,34));g.fillStyle=WK[h.w][0];g.beginPath();g.rect(130,y-40,50,52);g.fill();g.strokeStyle='#ffffffb0';g.lineWidth=2;g.stroke();T(String(h.no),155,y-3,F(800,32),WK[h.w][1],'center');T(h.name,200,y,F(800,z),'#fff','left',520)});
  let y=478;for(const b of S.B.slice(0,2)){T(S.bl(b),48,y,F(700,28),b.g?'#ffd21f':'#fff','left',800);y+=42}
  if(S.B.length)T(`持ち点 ${fm(S.pts)}${S.B.length>2?`（ほか${S.B.length-2}件）`:''}`,48,y,F(700,28));
  g.fillStyle='#07140ccc';g.fillRect(0,H0-70,W0,70);T('X @KosoNavi',48,H0-24,F(800,32));T('好走率ナビ',W0-40,H0-24,F(800,32),'#fff','right');T('本当のレース結果ではありません',W0-40,H0-88,F(700,20),'#fff','right');
